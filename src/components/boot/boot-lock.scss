@@ -1,0 +1,167 @@
+.boot-screen,
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  user-select: none;
+}
+
+/* ---------- BOOT ---------- */
+.boot-screen {
+  flex-direction: column;
+}
+.boot-mac {
+  background: #000;
+}
+.boot-windows {
+  background: #0b1424;
+}
+.boot-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.2rem;
+}
+.boot-logo {
+  display: grid;
+  place-items: center;
+  height: 4.5rem;
+}
+.boot-apple-logo {
+  width: 3.4rem;
+  filter: invert(1);
+}
+.boot-windows-logo {
+  width: 3.2rem;
+  height: 3.2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 4px;
+}
+.boot-windows-logo i {
+  display: block;
+  background: #57b0ff;
+  border-radius: 1px;
+}
+.boot-progress {
+  width: 12rem;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+.boot-progress-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #6fb1ff, #b98bff);
+  border-radius: 999px;
+}
+.boot-hint {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- LOCK ---------- */
+.lock-screen {
+  cursor: pointer;
+  background-size: cover;
+  background-position: center;
+  flex-direction: column;
+  gap: 1.2rem;
+  text-align: center;
+}
+.lock-mac {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.5)),
+    url(/Wallpaper.jpg);
+  justify-content: center;
+}
+.lock-clock-mac {
+  font-size: clamp(3.5rem, 9vw, 6rem);
+  font-weight: 600;
+  line-height: 1;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+.lock-date-mac {
+  font-size: 1.15rem;
+  opacity: 0.85;
+  margin-top: 0.4rem;
+}
+.lock-user-mac {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.lock-avatar-mac {
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5c8dff, #8d5dff);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 1.15rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.lock-user-mac small {
+  opacity: 0.65;
+  font-size: 0.78rem;
+  margin-top: 0.2rem;
+}
+
+.lock-windows {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(57, 120, 255, 0.28), transparent 32%),
+    radial-gradient(circle at 80% 75%, rgba(104, 58, 190, 0.22), transparent 38%),
+    linear-gradient(135deg, #07121f 0%, #102b4a 45%, #111d39 100%);
+  justify-content: space-between;
+  padding: 3.5rem 2rem;
+}
+.lock-time-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding-left: 1rem;
+}
+.lock-clock {
+  font-size: clamp(3.2rem, 8vw, 5.4rem);
+  font-weight: 600;
+  line-height: 1;
+}
+.lock-date {
+  font-size: 1.1rem;
+  opacity: 0.85;
+  margin-top: 0.3rem;
+}
+.lock-hint-windows {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+.lock-user-windows {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-left: 1rem;
+  font-size: 0.9rem;
+}
+.lock-avatar {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5c8dff, #8d5dff);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
