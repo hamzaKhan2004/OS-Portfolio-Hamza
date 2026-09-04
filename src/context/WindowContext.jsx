@@ -74,7 +74,6 @@ const writeLS = (key, value) => {
 };
 
 const WindowContextProvider = ({ children }) => {
-  // ---- window management state ----
   const [windowState, setWindowState] = useState(defaultWindowState);
   const [minimizedState, setMinimizedState] = useState(defaultMinimizedState);
   const [activeApp, setActiveApp] = useState(null);
@@ -168,12 +167,18 @@ const WindowContextProvider = ({ children }) => {
   const [locked, setLocked] = useState(true);
 
   // ---- appearance / themes / wallpapers / animations ----
-  const [appearance, setAppearanceState] = useState(() => readLS("os-appearance", "dark"));
+  const [appearance, setAppearanceState] = useState(() =>
+    readLS("os-appearance", "dark"),
+  );
   const [animationsEnabled, setAnimationsEnabledState] = useState(() =>
     readLS("os-animations-enabled", true),
   );
-  const [macWallpaper, setMacWallpaperState] = useState(() => readLS("mac-wallpaper", "default"));
-  const [winWallpaper, setWinWallpaperState] = useState(() => readLS("win-wallpaper", "default"));
+  const [macWallpaper, setMacWallpaperState] = useState(() =>
+    readLS("mac-wallpaper", "default"),
+  );
+  const [winWallpaper, setWinWallpaperState] = useState(() =>
+    readLS("win-wallpaper", "default"),
+  );
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", appearance);

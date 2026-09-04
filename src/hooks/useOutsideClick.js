@@ -5,7 +5,6 @@ export const useOutsideClick = (ref, handler, active = true) => {
     if (!active) return;
 
     const listener = (event) => {
-      // Do nothing if clicking ref's element or descendent elements
       if (!ref.current || ref.current.contains(event.target)) {
         return;
       }
