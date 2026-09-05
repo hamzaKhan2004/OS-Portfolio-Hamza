@@ -3,21 +3,11 @@ import MacWindow from "./MacWindow";
 import Terminal from "react-console-emulator";
 import "./cli.scss";
 
+import { profile, projects } from "../../config/portfolioData";
+
 const portfolioData = {
-  name: "Hamza Khan",
-  role: "Frontend Developer & UI Engineer",
-  bio: "Building sleek digital experiences with React, JavaScript, and design-driven interfaces.",
-  location: "Dubai, UAE",
-  email: "hello@hamza.dev",
-  github: "github.com/hamza",
-  linkedin: "linkedin.com/in/hamza",
-  skills: ["React", "JavaScript", "Vite", "SCSS", "Node.js", "UI/UX", "Figma"],
-  projects: [
-    "MacOS Portfolio",
-    "Dashboard Analytics App",
-    "E-commerce UI Kit",
-    "Finance Tracker",
-  ],
+  ...profile,
+  projects: projects.map((p) => p.title),
 };
 
 const formatList = (items) => items.map((item) => `- ${item}`).join("\n");

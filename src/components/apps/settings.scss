@@ -144,3 +144,26 @@
 .switch input:checked + .switch-track::before {
   transform: translateX(1.05rem);
 }
+
+// Responsive settings layout
+@media (max-width: 600px) {
+  .settings-window {
+    flex-direction: column;
+  }
+  .settings-sidebar {
+    width: 100%;
+    flex-direction: row;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 0.5rem;
+    overflow-x: auto;
+    gap: 0.3rem;
+  }
+  .settings-main {
+    padding: 0.9rem;
+  }
+  .wallpaper-grid {
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: 0.6rem;
+  }
+}

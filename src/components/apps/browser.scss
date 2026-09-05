@@ -110,11 +110,14 @@
   flex-direction: column;
   gap: 0.35rem;
 }
+// Responsive project image handling
 .project-card img {
   width: 100%;
   aspect-ratio: 16/9;
-  object-fit: cover;
+  object-fit: contain;
+  background: rgba(0, 0, 0, 0.4);
   border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .project-card h3 {
   font-size: 0.95rem;

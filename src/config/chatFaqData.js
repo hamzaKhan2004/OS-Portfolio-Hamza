@@ -1,68 +1,204 @@
 // Intent matcher & response data for Copilot (Windows) & Siri (macOS)
-import { profile } from "../assets/profile";
+
+import { profile, projects } from "./portfolioData";
 
 export const defaultPrompts = [
   "What are your core skills?",
   "Show me your projects",
   "How can I contact you?",
   "Can I see your resume?",
-  "How do I switch to Windows / macOS?",
+  "Tell me about yourself",
 ];
+
 
 export const getAIResponse = (query) => {
   const q = query.toLowerCase().trim();
 
-  if (q.includes("skill") || q.includes("stack") || q.includes("tech") || q.includes("language")) {
+
+  // -------------------------
+  // SKILLS
+  // -------------------------
+
+  if (
+    q.includes("skill") ||
+    q.includes("stack") ||
+    q.includes("tech") ||
+    q.includes("language")
+  ) {
     return {
-      text: `Hamza specializes in modern frontend & full-stack development. Core stack includes: ${profile.skills.join(", ")}. He builds high-performance responsive web apps with pixel-accurate UI.`,
-      action: { label: "View Skills File", app: "note" },
+      text: `Hamza is a MERN Stack Developer with experience building full-stack and AI-powered applications. His core skills include ${profile.skills.join(", ")}.`,
+
+      action: {
+        label: "View Skills File",
+        app: "note",
+      },
     };
   }
 
-  if (q.includes("project") || q.includes("work") || q.includes("build") || q.includes("portfolio")) {
+
+  // -------------------------
+  // PROJECTS
+  // -------------------------
+
+  if (
+    q.includes("project") ||
+    q.includes("work") ||
+    q.includes("build")
+  ) {
     return {
-      text: "Hamza has built several featured applications including this React Dual-OS Portfolio, MERN E-Commerce Platforms, AI Assistant Dashboards, and Finance Trackers. Check out the GitHub Projects window!",
-      action: { label: "Open GitHub Projects", app: "github" },
+      text:
+        "Hamza has built several full-stack and AI-focused projects, including AI Career Coach, PlanVista 3D, PlanVista Roomify, Expense Tracker, Authentication System, and Blog App.",
+
+      action: {
+        label: "Open GitHub Projects",
+        app: "github",
+      },
     };
   }
 
-  if (q.includes("resume") || q.includes("cv") || q.includes("experience") || q.includes("job")) {
+
+  // -------------------------
+  // RESUME
+  // -------------------------
+
+  if (
+    q.includes("resume") ||
+    q.includes("cv")
+  ) {
     return {
-      text: `Hamza Khan is a ${profile.role} with 3+ years of experience crafting interactive web applications. You can preview his full PDF resume directly inside the portfolio!`,
-      action: { label: "Open Resume PDF", app: "resume" },
+      text:
+        "You can view Hamza's latest resume directly from the portfolio.",
+
+      action: {
+        label: "Open Resume PDF",
+        app: "resume",
+      },
     };
   }
 
-  if (q.includes("contact") || q.includes("email") || q.includes("hire") || q.includes("reach") || q.includes("linkedin")) {
+
+  // -------------------------
+  // EXPERIENCE
+  // -------------------------
+
+  if (
+    q.includes("experience") ||
+    q.includes("job")
+  ) {
     return {
-      text: `You can reach Hamza directly at ${profile.email} or connect via LinkedIn (${profile.linkedin}). You can also click the Hire Me button to get in touch!`,
-      action: { label: "Open Hire Me Window", app: "hire" },
+      text:
+        "Hamza is a Computer Engineering graduate and MERN Stack Developer. He is currently focused on building full-stack applications, AI-powered products, and improving his software development skills.",
+
+      action: {
+        label: "Open About",
+        app: "note",
+      },
     };
   }
 
-  if (q.includes("switch") || q.includes("mode") || q.includes("mac") || q.includes("windows") || q.includes("os")) {
+
+  // -------------------------
+  // ABOUT
+  // -------------------------
+
+  if (
+    q.includes("about") ||
+    q.includes("who are you") ||
+    q.includes("tell me about")
+  ) {
     return {
-      text: "You can switch between macOS and Windows 11 anytime! Click the Apple / Windows switch button in the top menu bar (macOS) or bottom right taskbar / Start menu (Windows).",
-      action: { label: "Open Settings", app: "settings" },
+      text:
+        "Hamza Akil Khan is a Computer Engineering graduate and MERN Stack Developer from Mumbai. He enjoys building full-stack applications, AI-powered products, and interactive web experiences.",
+
+      action: {
+        label: "Open About",
+        app: "note",
+      },
     };
   }
 
-  if (q.includes("terminal") || q.includes("cli") || q.includes("cmd") || q.includes("command")) {
+
+  // -------------------------
+  // CONTACT
+  // -------------------------
+
+  if (
+    q.includes("contact") ||
+    q.includes("email") ||
+    q.includes("hire") ||
+    q.includes("reach") ||
+    q.includes("linkedin")
+  ) {
     return {
-      text: "The portfolio features a fully functional CLI terminal! You can type commands like 'about', 'skills', 'projects', 'contact', and 'resume'.",
-      action: { label: "Open Terminal", app: "cli" },
+      text:
+        `You can contact Hamza at ${profile.email} or connect with him on LinkedIn.`,
+
+      action: {
+        label: "Open Contact",
+        app: "hire",
+      },
     };
   }
 
-  if (q.includes("music") || q.includes("spotify") || q.includes("song")) {
+
+  // -------------------------
+  // OS SWITCH
+  // -------------------------
+
+  if (
+    q.includes("switch") ||
+    q.includes("mode") ||
+    q.includes("mac") ||
+    q.includes("windows") ||
+    q.includes("os")
+  ) {
     return {
-      text: "Want to listen to tunes while exploring? Open the embedded Spotify app from the dock or taskbar!",
-      action: { label: "Open Spotify", app: "spotify" },
+      text:
+        "You can switch between the macOS and Windows versions of the portfolio using the OS switch controls.",
+
+      action: {
+        label: "Open Settings",
+        app: "settings",
+      },
     };
   }
+
+
+  // -------------------------
+  // TERMINAL
+  // -------------------------
+
+  if (
+    q.includes("terminal") ||
+    q.includes("cli") ||
+    q.includes("cmd") ||
+    q.includes("command")
+  ) {
+    return {
+      text:
+        "The portfolio includes an interactive terminal where you can explore information about Hamza, including his skills, projects, contact information, and resume.",
+
+      action: {
+        label: "Open Terminal",
+        app: "cli",
+      },
+    };
+  }
+
+
+  // -------------------------
+  // DEFAULT
+  // -------------------------
 
   return {
-    text: `Thanks for asking! I'm ${profile.name}'s AI assistant. I can help you explore his skills, featured projects, experience, resume, or contact info. What would you like to know?`,
-    suggested: ["What are your skills?", "Show me your projects", "Open Resume"],
+    text:
+      `I'm ${profile.name}'s portfolio assistant. I can help you explore his skills, projects, background, resume, and contact information.`,
+
+    suggested: [
+      "What are your skills?",
+      "Show me your projects",
+      "Tell me about yourself",
+      "Open Resume",
+    ],
   };
 };

@@ -31,9 +31,9 @@ const BootScreen = () => {
     gsap.set(logoRef.current, { opacity: 0, scale: 0.72, y: 10 });
     gsap.set(barRef.current, { scaleX: 0 });
 
-    tl.to(logoRef.current, { opacity: 1, scale: 1, y: 0, duration: 0.7 })
-      .to(barRef.current, { scaleX: 1, duration: 1.5, ease: "power1.inOut" }, "+=0.15")
-      .to({}, { duration: 0.25 });
+    tl.to(logoRef.current, { opacity: 1, scale: 1, y: 0, duration: 0.5 })
+      .to(barRef.current, { scaleX: 1, duration: 1.1, ease: "power1.inOut" }, "+=0.1")
+      .to({}, { duration: 0.15 });
 
     return () => tl.kill();
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -1,7 +1,6 @@
 import React, { useContext, useMemo, useState } from "react";
 import { CreateWindowContext } from "../../context/WindowContext";
-import { profile } from "../../assets/profile";
-import githubData from "../../assets/github.json";
+import { profile, projects } from "../../config/portfolioData";
 import MacWindow from "../windows/MacWindow";
 import "./browser.scss";
 
@@ -29,7 +28,7 @@ const ProjectsPage = () => (
   <div className="page page-projects">
     <h2>Projects</h2>
     <div className="project-grid">
-      {githubData.map((p) => (
+      {projects.map((p) => (
         <div key={p.id} className="project-card">
           <img src={p.image} alt={p.title} />
           <h3>{p.title}</h3>

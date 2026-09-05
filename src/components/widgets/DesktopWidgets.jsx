@@ -1,8 +1,7 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { CreateWindowContext } from "../../context/WindowContext";
-import { profile } from "../../assets/profile";
-import githubData from "../../assets/github.json";
+import { profile, projects } from "../../config/portfolioData";
 import "./widgets.scss";
 
 const DesktopWidgets = () => {
@@ -48,7 +47,7 @@ const DesktopWidgets = () => {
       </div>
 
       <div className="widget-card widget-projects" onClick={() => openApp("github")}>
-        <strong>{githubData.length}</strong>
+        <strong>{projects.length}</strong>
         <small>Projects shipped</small>
       </div>
 

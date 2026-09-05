@@ -5,6 +5,8 @@ import "./window.scss";
 import { CreateWindowContext } from "../../context/WindowContext";
 import { appRegistry } from "../../assets/appRegistry";
 
+import { useOutsideClick } from "../../hooks/useOutsideClick";
+
 const fallbackIcon = { label: "Window", shortLabel: "Window" };
 
 const MacWindow = ({
@@ -47,6 +49,20 @@ const MacWindow = ({
     bringToFront(windowName);
   };
 
+  // Added outside-click window closing
+  useOutsideClick(
+    windowRef,
+    (event) => {
+      if (portfolioMode !== "windows") return;
+      const isTaskbarOrIconClick = event.target.closest(
+        ".taskbar-app, .desktop-icon-wrapper, .mac-icon-wrapper, .start-button"
+      );
+      if (isTaskbarOrIconClick) return;
+      closeWindow();
+    },
+    portfolioMode === "windows" && isWindowOpen && !isWindowMinimized
+  );
+
   useEffect(() => {
     if (!animationsEnabled || !windowRef.current) return;
     gsap.fromTo(
@@ -55,6 +71,15 @@ const MacWindow = ({
       { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "power2.out" },
     );
   }, [isWindowOpen, isWindowMinimized, animationsEnabled]);
+
+  // Responsive window sizing & positioning
+  const isSmallScreen = typeof window !== "undefined" && window.innerWidth <= 768;
+  const responsiveWidth = isSmallScreen ? "calc(100vw - 20px)" : width;
+  const responsiveHeight = isSmallScreen ? "calc(100vh - 130px)" : height;
+  const responsiveX = isSmallScreen ? 10 : (portfolioMode === "windows" ? 240 : 280);
+  const responsiveY = isSmallScreen ? 36 : (portfolioMode === "windows" ? 60 : 45);
+  const minW = isSmallScreen ? 260 : 320;
+  const minH = isSmallScreen ? 180 : 220;
 
   if (portfolioMode === "windows") {
     if (isWindowMinimized || !isWindowOpen) return null;
@@ -93,9 +118,9 @@ const MacWindow = ({
 
     return (
       <Rnd
-        default={{ width: width, height: height, x: 260, y: 70 }}
-        minWidth={320}
-        minHeight={220}
+        default={{ width: responsiveWidth, height: responsiveHeight, x: responsiveX, y: responsiveY }}
+        minWidth={minW}
+        minHeight={minH}
         bounds="parent"
         className="windows-rnd"
         style={{ zIndex: currentZIndex }}
@@ -111,13 +136,13 @@ const MacWindow = ({
   return (
     <Rnd
       default={{
-        width: width,
-        height: height,
-        x: 300,
-        y: 50,
+        width: responsiveWidth,
+        height: responsiveHeight,
+        x: responsiveX,
+        y: responsiveY,
       }}
-      minWidth={320}
-      minHeight={220}
+      minWidth={minW}
+      minHeight={minH}
       bounds="parent"
       style={{ zIndex: currentZIndex }}
       onDragStart={handleWindowFocus}

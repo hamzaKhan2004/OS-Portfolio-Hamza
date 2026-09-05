@@ -4,6 +4,7 @@ import { CreateWindowContext } from "../context/WindowContext";
 import { getWallpaper } from "../assets/wallpapers";
 import { useOutsideClick } from "../hooks/useOutsideClick";
 import { appRegistry } from "../assets/appRegistry";
+import { profile } from "../config/portfolioData";
 import DesktopWidgets from "./widgets/DesktopWidgets";
 import NotificationCenter from "./notifications/NotificationCenter";
 import UniversalSearch from "./shared/UniversalSearch";
@@ -59,6 +60,7 @@ const WindowsDesktop = () => {
     setAssistantOpen,
     setShortcutsModalOpen,
     openApp,
+    toggleApp,
     toggleMinimize,
     desktopPositions,
     updateDesktopPosition,
@@ -73,8 +75,11 @@ const WindowsDesktop = () => {
   const dragItemRef = useRef(null);
   const isDraggingRef = useRef(false);
 
-  // Outside click closes Start Menu
-  useOutsideClick(startMenuRef, () => {
+  // Outside click closes Start Menu (exempting the Start button itself for clean toggle)
+  useOutsideClick(startMenuRef, (event) => {
+    if (event.target.closest(".start-button")) {
+      return;
+    }
     setStartOpen(false);
     setShowAllApps(false);
   }, startOpen);
@@ -129,7 +134,9 @@ const WindowsDesktop = () => {
   };
 
   const wallpaper = getWallpaper(winWallpaper);
-  const shellStyle = wallpaper.id !== "default" ? { background: wallpaper.css } : undefined;
+  const shellStyle = wallpaper.image
+    ? { backgroundImage: `url(${wallpaper.image})`, backgroundSize: "cover", backgroundPosition: "center" }
+    : wallpaper.css ? { background: wallpaper.css } : undefined;
 
   const filteredStartApps = apps.filter((app) =>
     app.label.toLowerCase().includes(startSearch.toLowerCase().trim()),
@@ -139,9 +146,9 @@ const WindowsDesktop = () => {
     <div ref={shellRef} className="windows-shell" style={shellStyle}>
       <DesktopWidgets />
 
-      {/* ================= DESKTOP ICONS (DRAGGABLE) ================= */}
+      {/* Limit Windows desktop icons to 5 */}
       <div className="windows-desktop-icons">
-        {apps.map((app, index) => {
+        {apps.slice(0, 5).map((app, index) => {
           const savedPos = desktopPositions[app.key];
           const posStyle = savedPos
             ? { position: "absolute", left: `${savedPos.x}px`, top: `${savedPos.y}px` }
@@ -153,7 +160,7 @@ const WindowsDesktop = () => {
               className="desktop-icon-wrapper"
               style={posStyle}
               onMouseDown={(e) => handleMouseDown(e, app.key)}
-              onDoubleClick={() => handleAppLaunch(app.key)}
+              onDoubleClick={() => toggleApp(app.key)}
             >
               <button className="desktop-icon" title={`Double-click to open ${app.label}`}>
                 <span className={`desktop-app-icon ${app.key}`}>
@@ -255,12 +262,13 @@ const WindowsDesktop = () => {
         )}
 
         {/* Start Profile Footer */}
+        {/* Centralized portfolio data */}
         <div className="start-profile-footer">
           <div className="profile-info">
-            <div className="avatar">HK</div>
+            <div className="avatar">{profile.initials}</div>
             <div className="details">
-              <strong>Hamza Khan</strong>
-              <small>Frontend / MERN Developer</small>
+              <strong>{profile.name}</strong>
+              <small>{profile.role}</small>
             </div>
           </div>
 
@@ -307,20 +315,14 @@ const WindowsDesktop = () => {
         </div>
 
         {/* Running / Pinned Apps */}
+        {/* Toggle window on taskbar button click */}
         <div className="taskbar-apps">
           {apps.map((app) => (
             <button
               key={app.key}
-              className={`taskbar-app ${
-                windowState[app.key] && !minimizedState[app.key] ? "running" : ""
-              }`}
-              onClick={() => {
-                if (windowState[app.key]) {
-                  toggleMinimize(app.key);
-                } else {
-                  handleAppLaunch(app.key);
-                }
-              }}
+              className={`taskbar-app ${windowState[app.key] && !minimizedState[app.key] ? "running" : ""
+                }`}
+              onClick={() => toggleApp(app.key)}
               title={app.label}
             >
               <span className={`taskbar-app-icon ${app.key}`}>

@@ -271,4 +271,51 @@ $border: rgba(255, 255, 255, 0.13);
   .taskbar-right .windows-clock { display: none; }
   .start-app-grid { grid-template-columns: repeat(3, 1fr); }
   .recommended-grid { grid-template-columns: 1fr; }
+
+  .windows-start-menu {
+    width: calc(100vw - 1rem);
+    padding: 0.85rem;
+    max-height: calc(100vh - 4.5rem);
+    bottom: 3.8rem;
+  }
+
+  .windows-taskbar {
+    height: 3.2rem;
+    padding: 0.2rem 0.4rem;
+  }
+
+  .taskbar-apps {
+    max-width: calc(100vw - 140px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  .start-button,
+  .taskbar-app,
+  .switch-os-button,
+  .copilot-tray-btn,
+  .shortcuts-help-btn,
+  .quick-settings-trigger,
+  .tray-bell {
+    min-width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .windows-desktop-icons {
+    top: 0.8rem;
+    left: 0.5rem;
+    gap: 0.5rem;
+
+    .desktop-icon {
+      width: 4.8rem;
+      padding: 0.25rem;
+      font-size: 0.72rem;
+    }
+
+    .desktop-app-icon {
+      width: 2.6rem;
+      height: 2.6rem;
+    }
+  }
 }

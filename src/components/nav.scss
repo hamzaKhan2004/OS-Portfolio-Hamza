@@ -104,3 +104,46 @@ nav {
     }
   }
 }
+
+// Responsive navbar rules
+@media (max-width: 768px) {
+  nav {
+    padding: 1rem 0.5rem;
+
+    .left {
+      gap: 0.35rem;
+
+      .nav-item:not(.title-brand) {
+        display: none;
+      }
+    }
+
+    .right {
+      gap: 0.35rem;
+
+      .os-switch {
+        padding: 0.2rem 0.35rem;
+        font-size: 0.7rem;
+      }
+
+      .nav-icon-btn,
+      .nav-bell {
+        width: 1.45rem;
+        height: 1.45rem;
+        font-size: 0.8rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  nav {
+    .right {
+      .os-switch {
+        span:not(.os-switch-apple) {
+          display: none;
+        }
+      }
+    }
+  }
+}

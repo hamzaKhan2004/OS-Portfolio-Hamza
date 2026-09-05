@@ -1,6 +1,6 @@
 import React from "react";
 import MacWindow from "./MacWindow";
-import githubData from "../../assets/github.json";
+import { projects } from "../../config/portfolioData";
 import "./github.scss";
 
 const GitCard = ({
@@ -38,7 +38,7 @@ const Github = ({ windowName }) => {
   return (
     <MacWindow windowName={windowName}>
       <div className="cards">
-        {githubData.map((project) => {
+        {projects.map((project) => {
           return <GitCard key={project.id} data={project} />;
         })}
       </div>

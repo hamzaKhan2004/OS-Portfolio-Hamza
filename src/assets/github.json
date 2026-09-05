@@ -1,56 +1,108 @@
 [
   {
     "id": 1,
-    "image": "https://www.vocso.com/blog/wp-content/uploads/2022/02/eCommerce-Website-Features-1920-x-1080.jpg",
-    "title": "E-Commerce Store",
-    "description": "A modern full-stack e-commerce application with product listings, shopping cart, secure authentication, and Stripe payment integration.",
-    "tags": ["React", "Node.js", "MongoDB", "Express", "Stripe"],
-    "repoLink": "https://github.com/yourusername/ecommerce-store",
-    "demoLink": "https://ecommerce-demo.vercel.app"
+    "image": "/project_img/ai-career-coach.png",
+    "title": "AI Career Coach",
+    "description": "An AI-powered career preparation platform that analyzes a user's resume, self-description, and target job description to identify skill gaps and generate personalized interview preparation.",
+    "tags": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Gemini AI",
+      "JWT"
+    ],
+    "repoLink": "https://github.com/hamzaKhan2004/AI-Career-Coach",
+    "demoLink": "https://ai-career-coach-xcz3.onrender.com"
   },
   {
     "id": 2,
-    "image": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1200&auto=format&fit=crop&q=80",
-    "title": "Task Manager",
-    "description": "A productivity app that helps users organize daily tasks with drag-and-drop functionality, reminders, and progress tracking.",
-    "tags": ["React", "Firebase", "Tailwind CSS"],
-    "repoLink": "https://github.com/yourusername/task-manager",
-    "demoLink": "https://task-manager-demo.vercel.app"
+    "image": "/project_img/blog-app.png",
+    "title": "Blog App",
+    "description": "A MERN-based blogging application for creating and managing dynamic blog content.",
+    "tags": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB"
+    ],
+    "repoLink": "https://github.com/hamzaKhan2004/Blog-App",
+    "demoLink": "https://blog-app-az61.onrender.com"
   },
   {
     "id": 3,
-    "image": "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=1200&auto=format&fit=crop&q=80",
-    "title": "Weather Dashboard",
-    "description": "A responsive weather application that displays real-time weather forecasts using an external weather API.",
-    "tags": ["JavaScript", "HTML", "CSS", "REST API"],
-    "repoLink": "https://github.com/yourusername/weather-dashboard",
-    "demoLink": "https://weather-dashboard-demo.netlify.app"
+    "image": "/project_img/primecall.png",
+    "title": "PrimeCall",
+    "description": "A real-time video calling application built with WebRTC, Socket.io, and the MERN stack. It enables users to communicate through real-time video and audio calls with a responsive interface.",
+    "tags": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "WebRTC",
+      "Socket.io"
+    ],
+    "repoLink": "https://github.com/hamzaKhan2004/PrimeCall",
+    "demoLink": "https://primecallfrontend.onrender.com"
   },
   {
     "id": 4,
-    "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&auto=format&fit=crop&q=80",
-    "title": "Personal Portfolio",
-    "description": "A responsive developer portfolio showcasing projects, skills, and contact information with smooth animations.",
-    "tags": ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    "repoLink": "https://github.com/yourusername/portfolio",
-    "demoLink": "https://portfolio-demo.vercel.app"
+    "image": "/project_img/expense-tracker.png",
+    "title": "Expense Tracker",
+    "description": "A full-stack finance management application that allows users to manage personal income and expenses through a web-based interface.",
+    "tags": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB"
+    ],
+    "repoLink": "https://github.com/hamzaKhan2004/Expense-Tracker",
+    "demoLink": "https://expense-tracker-cial.onrender.com"
   },
   {
     "id": 5,
-    "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&auto=format&fit=crop&q=80",
-    "title": "Real-Time Chat App",
-    "description": "A real-time messaging platform featuring private chats, online status, typing indicators, and media sharing.",
-    "tags": ["React", "Socket.io", "Node.js", "MongoDB"],
-    "repoLink": "https://github.com/yourusername/chat-app",
-    "demoLink": "https://chat-app-demo.vercel.app"
+    "image": "/project_img/planvista-3d.png",
+    "title": "PlanVista 3D",
+    "description": "A web-based application that converts 2D architectural floor plans into interactive 3D models by analyzing blueprints and generating a 3D representation.",
+    "tags": [
+      "React",
+      "JavaScript",
+      "Python",
+      "Flask",
+      "OpenCV",
+      "Blender",
+      "3D"
+    ],
+    "repoLink": "https://github.com/hamzaKhan2004/PlanVista3D",
+    "demoLink": ""
+  },
+  {
+    "id": 5,
+    "image": "/project_img/planvista-roomify.png",
+    "title": "PlanVista Roomify",
+    "description": "A 3D room visualization project focused on creating and exploring interactive interior spaces in the browser.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "3D"
+    ],
+    "repoLink": "https://github.com/hamzaKhan2004/PlanVistaRoomify",
+    "demoLink": ""
   },
   {
     "id": 6,
-    "image": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&auto=format&fit=crop&q=80",
-    "title": "Expense Tracker",
-    "description": "A finance management application for tracking income, expenses, and monthly spending through interactive charts.",
-    "tags": ["React", "Chart.js", "Local Storage"],
-    "repoLink": "https://github.com/yourusername/expense-tracker",
-    "demoLink": "https://expense-tracker-demo.netlify.app"
+    "image": "/project_img/authentication-system.png",
+    "title": "Authentication System",
+    "description": "A secure authentication system implementing access and refresh tokens, refresh-token rotation, HTTP-only cookies, password hashing, session management, and user profile management.",
+    "tags": [
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "JWT",
+      "Security"
+    ],
+    "repoLink": "https://github.com/hamzaKhan2004/Authentication-System",
+    "demoLink": ""
   }
 ]

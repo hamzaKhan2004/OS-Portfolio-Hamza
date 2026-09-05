@@ -47,18 +47,25 @@ const SettingsApp = ({ windowName }) => {
               <p className="settings-hint">
                 Changing your wallpaper here updates the {isWindows ? "Windows" : "macOS"} desktop instantly.
               </p>
+              {/* Added Unsplash wallpaper selection */}
               <div className="wallpaper-grid">
-                {wallpapers.map((w) => (
-                  <button
-                    key={w.id}
-                    className={`wallpaper-swatch ${activeWallpaper === w.id ? "active" : ""}`}
-                    style={{ background: w.css || "url(/Wallpaper.jpg) center/cover" }}
-                    onClick={() => setActiveWallpaper(w.id)}
-                    title={w.label}
-                  >
-                    <span>{w.label}</span>
-                  </button>
-                ))}
+                {wallpapers
+                  .filter((w) => !w.category || w.category === (isWindows ? "windows" : "mac"))
+                  .map((w) => (
+                    <button
+                      key={w.id}
+                      className={`wallpaper-swatch ${activeWallpaper === w.id ? "active" : ""}`}
+                      style={{
+                        backgroundImage: `url(${w.image})`,
+                        backgroundSize: "cover",
+                        backgroundPosition: "center",
+                      }}
+                      onClick={() => setActiveWallpaper(w.id)}
+                      title={w.label}
+                    >
+                      <span>{w.label}</span>
+                    </button>
+                  ))}
               </div>
             </>
           )}

@@ -123,6 +123,23 @@ const WindowContextProvider = ({ children }) => {
     setActiveApp((curr) => (curr === key ? null : curr));
   }, []);
 
+  // Added toggleApp method
+  const toggleApp = useCallback(
+    (key) => {
+      setWindowState((state) => {
+        const isOpen = state[key];
+        if (isOpen) {
+          closeApp(key);
+          return state;
+        } else {
+          openApp(key);
+          return state;
+        }
+      });
+    },
+    [closeApp, openApp],
+  );
+
   const toggleMinimize = useCallback(
     (key) => {
       setMinimizedState((state) => {
@@ -174,10 +191,10 @@ const WindowContextProvider = ({ children }) => {
     readLS("os-animations-enabled", true),
   );
   const [macWallpaper, setMacWallpaperState] = useState(() =>
-    readLS("mac-wallpaper", "default"),
+    readLS("mac-wallpaper", "mac-sequoia"),
   );
   const [winWallpaper, setWinWallpaperState] = useState(() =>
-    readLS("win-wallpaper", "default"),
+    readLS("win-wallpaper", "win-bloom"),
   );
 
   useEffect(() => {
@@ -277,6 +294,7 @@ const WindowContextProvider = ({ children }) => {
         closeAllWindows,
         openApp,
         closeApp,
+        toggleApp,
         toggleMinimize,
         closeActiveWindow,
         toggleMinimizeAll,

@@ -1,68 +1,79 @@
-// Wallpapers configuration for both macOS and Windows 11.
-// Supports both dynamic gradient wallpapers and high quality ambient wallpapers.
 export const wallpapers = [
   {
-    id: "default",
-    label: "OS Default",
-    category: "system",
-    css: "linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%)",
-  },
-  {
-    id: "win-bloom-dark",
-    label: "Windows Bloom Dark",
+    id: "win-bloom",
+    name: "Windows Bloom",
+    label: "Windows Bloom",
     category: "windows",
-    css: "radial-gradient(circle at 50% 30%, #1e3a8a 0%, #0f172a 50%, #030712 100%)",
+    image: "https://wallpapercave.com/wp/wp13280341.png",
   },
   {
-    id: "win-bloom-light",
-    label: "Windows Bloom Light",
+    id: "win-mountain",
+    name: "Dark Mountain",
+    label: "Dark Mountain",
     category: "windows",
-    css: "radial-gradient(circle at 50% 30%, #bfdbfe 0%, #60a5fa 40%, #1e40af 100%)",
+    image: "https://wallpaperbat.com/img/7729844-windows-11-wallpaper-4k.jpg",
   },
   {
-    id: "mac-sequoia-dark",
-    label: "macOS Sequoia Dark",
+    id: "win-city",
+    name: "Cyber City",
+    label: "Cyber City",
+    category: "windows",
+    image: "https://i.pinimg.com/originals/0d/03/30/0d03300b8171108642973cfd1d2583bb.webp",
+  },
+  {
+    id: "win-ocean",
+    name: "Ocean Coast",
+    label: "Ocean Coast",
+    category: "windows",
+    image: "https://wallpapercave.com/wp/wp11500911.jpg",
+  },
+  {
+    id: "win-space",
+    name: "Cosmic Nebula",
+    label: "Cosmic Nebula",
+    category: "windows",
+    image: "https://wallpapercave.com/wp/wp12264788.jpg",
+  },
+
+  // macOS Wallpapers
+  {
+    id: "mac-sequoia",
+    name: "macOS Sequoia",
+    label: "macOS Sequoia",
     category: "mac",
-    css: "linear-gradient(135deg, #4c1d95 0%, #1e1b4b 40%, #0f172a 100%)",
+    image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1920&q=80",
   },
   {
-    id: "mac-sonoma-light",
-    label: "macOS Sonoma Light",
+    id: "mac-sonoma",
+    name: "Sonoma Sunset",
+    label: "Sonoma Sunset",
     category: "mac",
-    css: "linear-gradient(135deg, #fb923c 0%, #f43f5e 40%, #8b5cf6 100%)",
+    image: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1920&q=80",
   },
   {
-    id: "dusk",
-    label: "Sunset Dusk",
-    category: "abstract",
-    css: "linear-gradient(135deg, #2b1055 0%, #7597de 60%, #f7b267 100%)",
+    id: "mac-ventura",
+    name: "Ventura Horizon",
+    label: "Ventura Horizon",
+    category: "mac",
+    image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1920&q=80",
   },
   {
-    id: "ocean",
-    label: "Deep Ocean",
-    category: "nature",
-    css: "linear-gradient(135deg, #03122b 0%, #0c4a6e 45%, #0891b2 100%)",
+    id: "mac-aurora",
+    name: "Northern Lights",
+    label: "Northern Lights",
+    category: "mac",
+    image: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1920&q=80",
   },
   {
-    id: "forest",
-    label: "Emerald Forest",
-    category: "nature",
-    css: "linear-gradient(135deg, #0b1f13 0%, #1f5136 55%, #4a9d6e 100%)",
-  },
-  {
-    id: "midnight",
-    label: "Midnight Nebula",
-    category: "space",
-    css: "linear-gradient(135deg, #0b0b24 0%, #291e56 50%, #5b3aa0 100%)",
-  },
-  {
-    id: "slate",
-    label: "Minimal Slate",
-    category: "abstract",
-    css: "linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #334155 100%)",
+    id: "mac-dark",
+    name: "Minimal Architecture",
+    label: "Minimal Dark",
+    category: "mac",
+    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80",
   },
 ];
 
 export const getWallpaper = (id) => wallpapers.find((w) => w.id === id) || wallpapers[0];
 
 export default wallpapers;
+

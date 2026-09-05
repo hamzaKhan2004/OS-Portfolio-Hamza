@@ -25,12 +25,13 @@ I believe good software should be:
 I build responsive and interactive user interfaces using modern frontend technologies.
 
 * React
-* Next.js
 * TypeScript
 * JavaScript
 * HTML5
 * CSS3
+* SCSS
 * Tailwind CSS
+* GSAP
 * Responsive Web Design
 * Component-Based Architecture
 * State Management

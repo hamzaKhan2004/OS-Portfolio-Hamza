@@ -94,7 +94,9 @@ const App = () => {
 
   const wallpaper = getWallpaper(macWallpaper);
   const mainStyle =
-    portfolioMode === "mac" && wallpaper.id !== "default"
+    portfolioMode === "mac" && wallpaper.image
+      ? { backgroundImage: `url(${wallpaper.image})`, backgroundSize: "cover", backgroundPosition: "center" }
+      : portfolioMode === "mac" && wallpaper.css
       ? { backgroundImage: "none", background: wallpaper.css }
       : undefined;
 

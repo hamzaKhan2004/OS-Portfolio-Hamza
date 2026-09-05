@@ -1,55 +1,72 @@
-// Virtual filesystem configuration for Finder (macOS) and File Explorer (Windows).
 export const filesystemData = {
   root: {
     id: "root",
     name: "Portfolio HD",
     type: "folder",
-    children: ["documents", "projects", "certificates", "photos", "resume", "about", "contact"],
+    children: [
+      "documents",
+      "projects",
+      "resume",
+      "about",
+      "contact"
+    ],
   },
+
   documents: {
     id: "documents",
     name: "Documents",
     type: "folder",
-    children: ["skills-file", "experience-file", "bio-file"],
+    children: [
+      "skills-file",
+      "education-file",
+      "bio-file"
+    ],
   },
+
   projects: {
     id: "projects",
     name: "Projects",
     type: "folder",
-    children: ["proj-os-portfolio", "proj-ecommerce", "proj-ai-assistant", "proj-finance"],
+    children: [
+      "proj-ai-career-coach",
+      "proj-planvista-3d",
+      "proj-planvista-roomify",
+      "proj-expense-tracker",
+      "proj-authentication",
+      "proj-blog-app"
+    ],
   },
-  certificates: {
-    id: "certificates",
-    name: "Certificates",
-    type: "folder",
-    children: ["cert-frontend", "cert-react", "cert-js"],
-  },
-  photos: {
-    id: "photos",
-    name: "Photos",
-    type: "folder",
-    children: ["photo-profile", "photo-workspace"],
-  },
+
   resume: {
     id: "resume",
     name: "Resume",
     type: "folder",
     children: ["resume-pdf"],
   },
+
   about: {
     id: "about",
     name: "About",
     type: "folder",
     children: ["about-txt", "skills-txt"],
   },
+
   contact: {
     id: "contact",
     name: "Contact",
     type: "folder",
-    children: ["email-link", "linkedin-link", "github-link"],
+    children: [
+      "email-link",
+      "linkedin-link",
+      "github-link"
+    ],
   },
 
-  // Files
+
+  // -------------------------
+  // DOCUMENTS
+  // -------------------------
+
   "skills-file": {
     id: "skills-file",
     name: "Skills.txt",
@@ -57,19 +74,25 @@ export const filesystemData = {
     icon: "📄",
     opens: "note",
     size: "2 KB",
-    modified: "2026-08-10",
-    content: "Core Stack: React 19, JavaScript (ES6+), Vite, SCSS, Node.js, MERN, GSAP, Figma",
+    modified: "2026-09-05",
+
+    content:
+      "Core Skills: JavaScript, React.js, Node.js, Express.js, MongoDB, Next.js, TypeScript, Tailwind CSS, REST APIs, JWT, Git, GitHub, GSAP, WebRTC, Socket.io, Gemini AI"
   },
-  "experience-file": {
-    id: "experience-file",
-    name: "Experience.txt",
+
+  "education-file": {
+    id: "education-file",
+    name: "Education.txt",
     type: "file",
-    icon: "📄",
+    icon: "🎓",
     opens: "note",
-    size: "4 KB",
-    modified: "2026-08-12",
-    content: "3+ years building high performance interactive web apps and design systems.",
+    size: "2 KB",
+    modified: "2026-09-05",
+
+    content:
+      "Bachelor of Engineering in Computer Science and Engineering — Viva Institute of Technology, Mumbai — 2026"
   },
+
   "bio-file": {
     id: "bio-file",
     name: "Bio.md",
@@ -77,101 +100,126 @@ export const filesystemData = {
     icon: "📝",
     opens: "note",
     size: "3 KB",
-    modified: "2026-08-14",
+    modified: "2026-09-05",
+
+    content:
+      "Hamza Akil Khan is a Computer Engineering graduate and MERN Stack Developer focused on building full-stack applications, AI-powered products, secure authentication systems, and interactive web experiences."
   },
 
-  "proj-os-portfolio": {
-    id: "proj-os-portfolio",
-    name: "React OS Portfolio",
-    type: "project",
-    icon: "💻",
-    opens: "github",
-    size: "Directory",
-    modified: "2026-08-15",
-    description: "Dual-OS portfolio (macOS + Windows) with real windows, animations & themes.",
-  },
-  "proj-ecommerce": {
-    id: "proj-ecommerce",
-    name: "E-Commerce Platform",
-    type: "project",
-    icon: "🛒",
-    opens: "github",
-    size: "Directory",
-    modified: "2026-07-20",
-    description: "Full-stack MERN online store with cart, payments & admin dashboard.",
-  },
-  "proj-ai-assistant": {
-    id: "proj-ai-assistant",
-    name: "AI Copilot Dashboard",
+
+  // -------------------------
+  // PROJECTS
+  // -------------------------
+
+  "proj-ai-career-coach": {
+    id: "proj-ai-career-coach",
+    name: "AI Career Coach",
     type: "project",
     icon: "🤖",
     opens: "github",
     size: "Directory",
-    modified: "2026-06-18",
-    description: "AI-driven web workspace with natural language workflow tools.",
+    modified: "2026-06-07",
+
+    description:
+      "AI-powered career preparation platform that analyzes resumes, job descriptions, and self-description to generate skill-gap analysis, technical questions, behavioral questions, and personalized preparation roadmaps.",
+
+    repoLink:
+      "https://github.com/hamzaKhan2004/AI-Career-Coach",
+
+    demoLink:
+      "https://ai-career-coach-xcz3.onrender.com"
   },
-  "proj-finance": {
-    id: "proj-finance",
-    name: "Finance Tracker",
+
+  "proj-planvista-3d": {
+    id: "proj-planvista-3d",
+    name: "PlanVista 3D",
+    type: "project",
+    icon: "🏠",
+    opens: "github",
+    size: "Directory",
+    modified: "2026-09-04",
+
+    description:
+      "A web-based application that converts 2D architectural floor plans into interactive 3D models.",
+
+    repoLink:
+      "https://github.com/hamzaKhan2004/PlanVista3D"
+  },
+
+  "proj-planvista-roomify": {
+    id: "proj-planvista-roomify",
+    name: "PlanVista Roomify",
+    type: "project",
+    icon: "🛋️",
+    opens: "github",
+    size: "Directory",
+    modified: "2026-03-22",
+
+    description:
+      "A 3D room visualization project for creating and exploring interactive interior spaces.",
+
+    repoLink:
+      "https://github.com/hamzaKhan2004/PlanVistaRoomify"
+  },
+
+  "proj-expense-tracker": {
+    id: "proj-expense-tracker",
+    name: "Expense Tracker",
     type: "project",
     icon: "📊",
     opens: "github",
     size: "Directory",
-    modified: "2026-05-10",
-    description: "Interactive analytics dashboard for income and spending analysis.",
+    modified: "2026-02-13",
+
+    description:
+      "A full-stack MERN application for managing personal income and expenses.",
+
+    repoLink:
+      "https://github.com/hamzaKhan2004/Expense-Tracker",
+
+    demoLink:
+      "https://expense-tracker-cial.onrender.com"
   },
 
-  "cert-frontend": {
-    id: "cert-frontend",
-    name: "Frontend Specialist Certificate.pdf",
-    type: "certificate",
-    icon: "📜",
-    opens: "hire",
-    size: "1.2 MB",
-    modified: "2025-11-15",
-    issuer: "Meta / Coursera",
-  },
-  "cert-react": {
-    id: "cert-react",
-    name: "Advanced React Developer.pdf",
-    type: "certificate",
-    icon: "📜",
-    opens: "hire",
-    size: "980 KB",
-    modified: "2025-09-10",
-    issuer: "React Training",
-  },
-  "cert-js": {
-    id: "cert-js",
-    name: "JavaScript ES6+ Masterclass.pdf",
-    type: "certificate",
-    icon: "📜",
-    opens: "hire",
-    size: "1.1 MB",
-    modified: "2025-04-05",
-    issuer: "FreeCodeCamp",
+  "proj-authentication": {
+    id: "proj-authentication",
+    name: "Authentication System",
+    type: "project",
+    icon: "🔐",
+    opens: "github",
+    size: "Directory",
+    modified: "2026-06-16",
+
+    description:
+      "Secure authentication system implementing access tokens, refresh tokens, refresh-token rotation, HTTP-only cookies, password hashing, session management, and user profiles.",
+
+    repoLink:
+      "https://github.com/hamzaKhan2004/Authentication-System"
   },
 
-  "photo-profile": {
-    id: "photo-profile",
-    name: "Hamza_Profile.jpg",
-    type: "image",
-    icon: "🖼️",
-    opens: "hire",
-    size: "450 KB",
-    modified: "2026-08-01",
-    url: "/defaultUserImg.webp",
+  "proj-blog-app": {
+    id: "proj-blog-app",
+    name: "Blog App",
+    type: "project",
+    icon: "📝",
+    opens: "github",
+    size: "Directory",
+    modified: "2025-01-15",
+
+    description:
+      "A MERN-based blogging application for creating and managing dynamic blog content.",
+
+    repoLink:
+      "https://github.com/hamzaKhan2004/Blog-App",
+
+    demoLink:
+      "https://blog-app-az61.onrender.com"
   },
-  "photo-workspace": {
-    id: "photo-workspace",
-    name: "Workspace_Setup.jpg",
-    type: "image",
-    icon: "🖼️",
-    opens: "browser",
-    size: "820 KB",
-    modified: "2026-07-28",
-    url: "/Wallpaper.jpg",
-  },
+
+
+  // -------------------------
+  // RESUME
+  // -------------------------
 
   "resume-pdf": {
     id: "resume-pdf",
@@ -184,6 +232,11 @@ export const filesystemData = {
     url: "/Hamza__Resume.pdf",
   },
 
+
+  // -------------------------
+  // ABOUT
+  // -------------------------
+
   "about-txt": {
     id: "about-txt",
     name: "AboutMe.txt",
@@ -191,44 +244,59 @@ export const filesystemData = {
     icon: "📄",
     opens: "note",
     size: "2 KB",
-    modified: "2026-08-10",
+    modified: "2026-09-05",
+    content:
+      "I am Hamza Akil Khan, a Computer Engineering graduate and MERN Stack Developer from Mumbai. I enjoy building full-stack applications, AI-powered products, and interactive web experiences."
   },
+
   "skills-txt": {
     id: "skills-txt",
     name: "TechStack.txt",
     type: "file",
     icon: "📄",
     opens: "note",
-    size: "1.5 KB",
-    modified: "2026-08-12",
+    size: "2 KB",
+    modified: "2026-09-05",
+
+    content:
+      "JavaScript, React.js, Node.js, Express.js, MongoDB, Next.js, TypeScript, Tailwind CSS, REST APIs, JWT, Git, GitHub, GSAP, WebRTC, Socket.io, Gemini AI"
   },
+
+
+  // -------------------------
+  // CONTACT
+  // -------------------------
 
   "email-link": {
     id: "email-link",
     name: "Send Email.url",
     type: "link",
     icon: "✉️",
-    action: "mailto:hamzakhantz@gmail.com",
+    action: "mailto:khanhamzatz@gmail.com",
     size: "1 KB",
-    modified: "2026-08-01",
+    modified: "2026-09-05",
   },
+
   "linkedin-link": {
     id: "linkedin-link",
     name: "LinkedIn Profile.url",
     type: "link",
     icon: "🔗",
-    action: "https://www.linkedin.com/in/hamza-khan-47a604347",
+    action:
+      "https://www.linkedin.com/in/hamza-khan-47a604347",
     size: "1 KB",
-    modified: "2026-08-01",
+    modified: "2026-09-05",
   },
+
   "github-link": {
     id: "github-link",
-    name: "GitHub Repositories.url",
+    name: "GitHub Profile.url",
     type: "link",
     icon: "🐙",
-    action: "https://github.com/",
+    action:
+      "https://github.com/hamzaKhan2004",
     size: "1 KB",
-    modified: "2026-08-01",
+    modified: "2026-09-05",
   },
 };
 
